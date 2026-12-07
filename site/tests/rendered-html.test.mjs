@@ -1,5 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
+
+const benchmarkData = JSON.parse(
+  await readFile(new URL("../app/benchmark-data.json", import.meta.url), "utf8"),
+);
 
 async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
@@ -40,8 +45,15 @@ test("server-renders the benchmark explorer", async () => {
   assert.match(html, /It depends/);
   assert.match(html, /Six controlled GPT-5\.6-sol runs/);
   assert.match(html, /Dependency-free 2048/);
-  assert.match(html, /828,446/);
-  assert.match(html, /380,767/);
+  // React may separate adjacent text nodes with hydration comments.
+  const visibleHtml = html.replace(/<!--[\s\S]*?-->/g, "");
+  for (const run of Object.values(benchmarkData.tasks.game)) {
+    assert.ok(visibleHtml.includes(new Intl.NumberFormat("en-US").format(run.tokens)));
+    assert.ok(visibleHtml.includes(`${run.seconds}s`));
+  }
+  const { lean, control } = benchmarkData.tasks.game;
+  const savings = ((1 - lean.tokens / control.tokens) * 100).toFixed(1);
+  assert.ok(html.includes(`The lean loop used ${savings}% fewer tokens than the control.`));
   assert.match(html, /This is a boundary to test, not a universal claim/);
   assert.match(html, /Phelan164\/codex-howto/);
   assert.doesNotMatch(html, /codex-preview/);

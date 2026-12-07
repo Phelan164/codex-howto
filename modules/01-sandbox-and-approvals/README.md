@@ -35,7 +35,12 @@ Before approving:
 
 ## Subagents
 
-Subagents inherit the parent turn’s effective permission context. Choose the parent permission mode before delegating. Prefer read-only custom agents for exploration, review, and documentation research.
+Subagents inherit the parent turn’s effective permission context. For
+exploration, review, and documentation research, choose a read-only parent
+permission mode before delegating and instruct workers to avoid edits.
+A custom-agent `sandbox_mode` does not override the parent configuration; see
+the [official schema](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
+and [compatibility tracking](../../COMPATIBILITY.md).
 
 ## Exercise
 
@@ -53,4 +58,5 @@ Run the same repository-mapping prompt in read-only mode and workspace-write mod
 - [Security and sandboxing](https://developers.openai.com/codex/security)
 - [Advanced configuration](https://developers.openai.com/codex/config-advanced)
 
-Last verified: 2026-07-24.
+Subagent permission inheritance checked against official documentation:
+2026-12-07. Other sandbox guidance retains its 2026-07-24 verification date.

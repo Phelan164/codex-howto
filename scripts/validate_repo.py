@@ -29,6 +29,7 @@ REQUIRED_ROOT = {
     "COMMUNITY.md",
     "QUICK_REFERENCE.md",
     "CONTRIBUTING.md",
+    "COMPATIBILITY.md",
     "SECURITY.md",
     "site/README.md",
     "AGENTS.md",

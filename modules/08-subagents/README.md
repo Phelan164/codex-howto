@@ -42,14 +42,24 @@ Ask workers to return distilled evidence rather than raw logs. The main agent ow
 
 Project agents live in `.codex/agents/*.toml`; personal agents live in `~/.codex/agents/*.toml`.
 
-The required fields are `name`, `description`, and `developer_instructions`. Settings such as `sandbox_mode`, `model`, and reasoning effort are optional overrides; omitted values inherit through Codex configuration.
+The required fields are `name`, `description`, and `developer_instructions`.
+Model and reasoning settings can be customized. Session settings such as
+`sandbox_mode`, `approval_policy`, and `mcp_servers` in a custom-agent file do
+not override the parent configuration. Choose the parent permission mode before
+delegating; a “read-only” instruction describes intended behavior and does not
+create a sandbox boundary.
 
-This example adds an optional read-only override:
+Supported feature flags can reduce capabilities, for example
+`features.shell_tool = false` disables the shell tool. This is not a general
+read-only mode: consider every enabled tool and connector's write capabilities.
+See the [official schema](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
+and [compatibility record](../../COMPATIBILITY.md) before adopting overrides.
+
+This reviewer inherits the parent permissions and is instructed to avoid edits:
 
 ```toml
 name = "reviewer"
 description = "Read-only reviewer for correctness and regression risks."
-sandbox_mode = "read-only"
 developer_instructions = """
 Lead with consequential findings.
 Cite files and explain impact.
@@ -81,4 +91,6 @@ verified findings with file references.
 
 - [Subagents](https://developers.openai.com/codex/subagents)
 
-Last verified: 2026-07-24.
+Custom-agent schema checked against official documentation: 2026-12-07.
+Live custom-agent permission behavior remains untested; see
+[compatibility tracking](../../COMPATIBILITY.md).

@@ -14,7 +14,7 @@ efficiency.
 Requires Node.js `>=22.13.0`.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -22,11 +22,21 @@ Open the local URL printed by the development server.
 
 ## Verification
 
+From `site/`:
+
 ```bash
-npm run build
+python3 ../scripts/build_benchmark_data.py --check
 npm run lint
 npm test
 ```
+
+The CSV in `examples/measurements/engineering-loop-runs.csv` is the canonical
+source for the six seed runs. The page imports generated
+`app/benchmark-data.json`; after correcting a receipt, regenerate it from the
+repository root with `python3 scripts/build_benchmark_data.py`. Both repository
+and site CI reject stale data, and site CI also runs on measurement changes.
+Labels and historical interpretation remain specific to these six seed runs;
+publish new experiments separately and review prose when correcting a receipt.
 
 `npm test` builds the production worker and verifies that the server-rendered
 page contains the benchmark evidence, source link, and limitations while

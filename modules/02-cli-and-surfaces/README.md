@@ -46,7 +46,8 @@ Avoid using your first session for credential rotation, production infrastructur
 - `/plan` enters planning mode for complex work.
 - `/permissions` inspects or changes the permission mode.
 - `/review` performs a focused code review.
-- `/agent` inspects agent threads in supported CLI workflows.
+- `/agents` opens the agent command center.
+- `/subagents` switches the active subagent thread.
 
 These commands evolve. Confirm current availability in the [CLI reference](https://developers.openai.com/codex/cli).
 
@@ -74,4 +75,7 @@ Inspect the diff before accepting the result.
 - [Codex quickstart](https://developers.openai.com/codex/quickstart)
 - [Codex CLI](https://developers.openai.com/codex/cli)
 
-Last verified: 2026-07-24.
+Interactive command names checked against the
+[official command list](https://learn.chatgpt.com/docs/developer-commands#built-in-slash-commands):
+2026-12-07. Other setup guidance retains its 2026-07-24 verification date.
+See [compatibility tracking](../../COMPATIBILITY.md) for runtime limits.

@@ -1,6 +1,6 @@
+# Permissions inherit from the parent session. Instructions below are not a sandbox.
 name = "reviewer"
 description = "Read-only code reviewer focused on consequential correctness, security, and test risks."
-sandbox_mode = "read-only"
 developer_instructions = """
 Review the requested diff against applicable repository guidance.
 Trace changed behavior through callers, contracts, persistence, and tests.

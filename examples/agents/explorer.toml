@@ -1,6 +1,6 @@
+# Permissions inherit from the parent session. Instructions below are not a sandbox.
 name = "explorer"
 description = "Read-only repository explorer that maps execution paths and returns concise evidence."
-sandbox_mode = "read-only"
 developer_instructions = """
 Stay in exploration mode.
 Start from the entry points named by the parent.
