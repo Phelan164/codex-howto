@@ -27,24 +27,46 @@ fork. Keep the upstream guide focused on reusable engineering decisions.
 
 ## Local validation
 
-The repository validator uses only the Python standard library:
+The repository validator uses only the Python standard library. The routing
+tests additionally require the pinned PyYAML dependency. From the repository
+root, create an isolated environment:
 
 ```bash
-python3 scripts/validate_repo.py
-python3 -m unittest discover \
+python3 -m venv .venv
+.venv/bin/python -m pip install -r examples/hooks/model-routing/requirements.txt
+```
+
+Wiki provenance checks require full Git history. Use a normal full clone; if
+your clone is shallow, fetch the history before validation:
+
+```bash
+git fetch --unshallow origin
+```
+
+Run the checks with the environment's interpreter:
+
+```bash
+.venv/bin/python scripts/validate_repo.py
+.venv/bin/python scripts/build_benchmark_data.py --check
+.venv/bin/python -m unittest discover \
   -s labs/engineering-playground/backend \
   -p "test_*.py"
-python3 -m unittest discover \
+.venv/bin/python -m unittest discover \
   -s scripts/tests \
   -p "test_*.py"
-python3 scripts/summarize_engineering_loop.py \
+.venv/bin/python scripts/summarize_engineering_loop.py \
   examples/measurements/engineering-loop-runs.csv
-python3 skills/maintain-codex-wiki/scripts/wiki_lint.py .
-python3 -m compileall -q scripts labs/engineering-playground/backend
+.venv/bin/python skills/maintain-codex-wiki/scripts/wiki_lint.py .
+.venv/bin/python -m compileall -q scripts labs/engineering-playground/backend
 ```
 
 For a changed skill, also run the official `quick_validate.py` bundled with the
 Codex skill creator.
+
+For site changes, also follow [site verification](site/README.md#verification).
+Update [compatibility tracking](COMPATIBILITY.md) when changing a product claim
+or testing an example against a new Codex runtime. Record documentation review
+and runtime testing separately; do not refresh unrelated verification dates.
 
 ## Content standard
 

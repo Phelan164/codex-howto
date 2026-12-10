@@ -122,6 +122,15 @@ state and report:
 - median iterations to green among accepted runs;
 - the number of consecutive accepted runs at the frozen revision.
 
+For the next replication, freeze the current model ID, Codex version, skill
+revision, and tool inventory. Use a clean personal configuration with only the
+skills declared in the protocol, and preserve it identically across variants.
+Counterbalance or randomize variant order across repetitions and record that
+order. For browser tasks, include a real interaction acceptance gate; when the
+browser is unavailable, report that gate as unverified rather than claiming
+complete browser acceptance. Keep the July 2026 seed receipts unchanged and
+publish new model/runtime results as a separate dataset.
+
 Choose the repetition count before running the experiment. Do not reset a
 consecutive-run series after a failure or omit runs that exhaust their loop
 budget. Compare reliability only when the judge, success predicate, model,

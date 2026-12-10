@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import benchmarkData from "./benchmark-data.json";
 
 type Variant = {
   id: "control" | "full" | "lean";
@@ -24,6 +25,13 @@ type Task = {
   variants: Variant[];
 };
 
+const percentageLess = (value: number, baseline: number) =>
+  ((1 - value / baseline) * 100).toFixed(1);
+const backend = benchmarkData.tasks.backend;
+const game = benchmarkData.tasks.game;
+const backendOverhead = ((backend.lean.tokens / backend.control.tokens - 1) * 100).toFixed(1);
+const gameSavings = percentageLess(game.lean.tokens, game.control.tokens);
+
 const tasks: Task[] = [
   {
     id: "backend",
@@ -33,7 +41,7 @@ const tasks: Task[] = [
       "One strongly specified Python defect, a six-line final diff, and a complete test suite.",
     finding: "No repository skill used the fewest tokens.",
     detail:
-      "The lean loop added 2.9% token overhead versus the control. All three variants found the same defect and passed every required check.",
+      `The lean loop added ${backendOverhead}% token overhead versus the control. All three variants found the same defect and passed every required check.`,
     source:
       "https://github.com/Phelan164/codex-howto/blob/main/examples/measurements/gpt-5.6-sol-backend-boundary-2026-07-31.md",
     sourceLabel: "Read the backend measurement",
@@ -42,28 +50,19 @@ const tasks: Task[] = [
         id: "control",
         label: "No repository skill",
         shortLabel: "No skill",
-        tokens: 390144,
-        seconds: 114,
-        retries: 0,
-        accepted: true,
+        ...benchmarkData.tasks.backend.control,
       },
       {
         id: "full",
         label: "Engineering loop v0.2.0",
         shortLabel: "Full v0.2",
-        tokens: 418029,
-        seconds: 125,
-        retries: 1,
-        accepted: true,
+        ...benchmarkData.tasks.backend.full,
       },
       {
         id: "lean",
         label: "Lean engineering loop v0.4.0",
         shortLabel: "Lean v0.4",
-        tokens: 401602,
-        seconds: 125,
-        retries: 2,
-        accepted: true,
+        ...benchmarkData.tasks.backend.lean,
       },
     ],
   },
@@ -73,9 +72,9 @@ const tasks: Task[] = [
     title: "Dependency-free 2048",
     description:
       "Four browser-game files, ten engine tests, syntax checks, and a post-run evaluator.",
-    finding: "The lean loop used 54.0% fewer tokens than the control.",
+    finding: `The lean loop used ${gameSavings}% fewer tokens than the control.`,
     detail:
-      "It also used 31.2% fewer tokens than v0.2.0 and finished 29.4% faster than the control. Every variant still passed.",
+      `It also used ${percentageLess(game.lean.tokens, game.full.tokens)}% fewer tokens than v0.2.0 and finished ${percentageLess(game.lean.seconds, game.control.seconds)}% faster than the control. Every variant still passed.`,
     source:
       "https://github.com/Phelan164/codex-howto/blob/main/examples/measurements/gpt-5.6-sol-2048-game-2026-07-31.md",
     sourceLabel: "Read the 2048 measurement",
@@ -84,28 +83,19 @@ const tasks: Task[] = [
         id: "control",
         label: "No repository skill",
         shortLabel: "No skill",
-        tokens: 828446,
-        seconds: 350,
-        retries: 1,
-        accepted: true,
+        ...benchmarkData.tasks.game.control,
       },
       {
         id: "full",
         label: "Engineering loop v0.2.0",
         shortLabel: "Full v0.2",
-        tokens: 553179,
-        seconds: 257,
-        retries: 1,
-        accepted: true,
+        ...benchmarkData.tasks.game.full,
       },
       {
         id: "lean",
         label: "Lean engineering loop v0.4.0",
         shortLabel: "Lean v0.4",
-        tokens: 380767,
-        seconds: 247,
-        retries: 0,
-        accepted: true,
+        ...benchmarkData.tasks.game.lean,
       },
     ],
   },
@@ -176,19 +166,19 @@ export default function Home() {
         <aside className="hero-proof" aria-label="Benchmark summary">
           <div className="proof-grid">
             <div>
-              <strong>6</strong>
+              <strong>{benchmarkData.summary.runs}</strong>
               <span>controlled runs</span>
             </div>
             <div>
-              <strong>6/6</strong>
+              <strong>{benchmarkData.summary.accepted}/{benchmarkData.summary.runs}</strong>
               <span>accepted</span>
             </div>
             <div>
-              <strong>2</strong>
+              <strong>{benchmarkData.summary.tasks}</strong>
               <span>task sizes</span>
             </div>
             <div>
-              <strong>0</strong>
+              <strong>{benchmarkData.summary.humanCorrections}</strong>
               <span>human corrections</span>
             </div>
           </div>
@@ -279,7 +269,7 @@ export default function Home() {
 
           <aside className="finding-card">
             <span className="finding-number">
-              {task.id === "backend" ? "+2.9%" : "−54.0%"}
+              {task.id === "backend" ? `+${backendOverhead}%` : `−${gameSavings}%`}
             </span>
             <p className="finding-label">
               {task.id === "backend"

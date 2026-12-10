@@ -1,0 +1,50 @@
+{
+  "tasks": {
+    "backend": {
+      "control": {
+        "tokens": 390144,
+        "seconds": 114,
+        "retries": 0,
+        "accepted": true
+      },
+      "full": {
+        "tokens": 418029,
+        "seconds": 125,
+        "retries": 1,
+        "accepted": true
+      },
+      "lean": {
+        "tokens": 401602,
+        "seconds": 125,
+        "retries": 2,
+        "accepted": true
+      }
+    },
+    "game": {
+      "control": {
+        "tokens": 828446,
+        "seconds": 350,
+        "retries": 1,
+        "accepted": true
+      },
+      "full": {
+        "tokens": 553179,
+        "seconds": 257,
+        "retries": 1,
+        "accepted": true
+      },
+      "lean": {
+        "tokens": 380767,
+        "seconds": 247,
+        "retries": 0,
+        "accepted": true
+      }
+    }
+  },
+  "summary": {
+    "runs": 6,
+    "accepted": 6,
+    "tasks": 2,
+    "humanCorrections": 0
+  }
+}

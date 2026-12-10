@@ -6,10 +6,16 @@ on:
       - main
     paths:
       - "site/**"
+      - "examples/measurements/**"
+      - "scripts/build_benchmark_data.py"
+      - "scripts/tests/test_benchmark_data.py"
       - ".github/workflows/benchmark-site.yml"
   pull_request:
     paths:
       - "site/**"
+      - "examples/measurements/**"
+      - "scripts/build_benchmark_data.py"
+      - "scripts/tests/test_benchmark_data.py"
       - ".github/workflows/benchmark-site.yml"
   workflow_dispatch:
 
@@ -39,6 +45,9 @@ jobs:
           node-version: "22.22.0"
           cache: npm
           cache-dependency-path: site/package-lock.json
+
+      - name: Check benchmark data against canonical receipts
+        run: python3 ../scripts/build_benchmark_data.py --check
 
       - name: Install exact dependencies
         run: npm ci

@@ -54,6 +54,9 @@ jobs:
           -s scripts/tests
           -p "test_*.py"
 
+      - name: Check benchmark data against canonical receipts
+        run: python3 scripts/build_benchmark_data.py --check
+
       - name: Validate the measurement template
         run: >-
           python3 scripts/summarize_engineering_loop.py
